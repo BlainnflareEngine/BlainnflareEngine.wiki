@@ -69,10 +69,7 @@ local listenerHandle = Input.AddEventListener(eventType, callback)
 
 Возвращаемое значение:
 
-listenerHandle (number)
-
-Уникальный идентификатор слушателя.
-Используется для последующего удаления слушателя через RemoveEventListener.
+listenerHandle (number) - Уникальный идентификатор слушателя. Используется для последующего удаления слушателя через RemoveEventListener.
 
 ## ⚠️ Важно
 Слушатели не удаляются автоматически.
@@ -138,101 +135,110 @@ end
 
 # Physics
 Подсистема Physics предоставляет доступ к физическим компонентам сущностей, управлению телами, запросам состояния и событиям столкновений.
+
  Используется для:
-добавления физики на Entity;
-управления движением и силами;
-обработки коллизий и триггеров;
-простых физических запросов (ray cast).
-Enum: PhysicsEventType
+* добавления физики на Entity;
+* управления движением и силами;
+* обработки коллизий и триггеров;
+* простых физических запросов (ray cast).
+
+## Enum: PhysicsEventType
 Тип физического события.
+
 Значения
-PhysicsEventType.CollisionStarted
- Начало столкновения двух физических тел.
-PhysicsEventType.CollisionEnded
- Окончание столкновения.
+* PhysicsEventType.CollisionStarted - Начало столкновения двух физических тел.
+* PhysicsEventType.CollisionEnded - Окончание столкновения.
 Пример
-Physics.AddEventListener(PhysicsEventType.CollisionStarted, function(event)
+```lua
+local handle = Physics.AddEventListener(PhysicsEventType.CollisionStarted, function(event)
     Log.Info("Collision started between " .. event.entity1 .. " and " .. event.entity2)
 end)
+```
 
+## Enum: ComponentShapeType
+Тип формы физического компонента. Используется при создании физического компонента или формы тела.
 
-Enum: ComponentShapeType
-Тип формы физического компонента.
 Значения
-ComponentShapeType.Sphere
-ComponentShapeType.Box
-ComponentShapeType.Capsule
-ComponentShapeType.Cylinder
-ComponentShapeType.Empty
+* ComponentShapeType.Sphere
+* ComponentShapeType.Box
+* ComponentShapeType.Capsule
+* ComponentShapeType.Cylinder
+* ComponentShapeType.Empty
 
-
-Используется при создании физического компонента или формы тела.
-Enum: PhysicsComponentMotionType
+## Enum: PhysicsComponentMotionType
 Тип движения физического тела.
 Значения
-PhysicsComponentMotionType.Static
- Неподвижное тело (стены, пол).
+* PhysicsComponentMotionType.Static - Неподвижное тело (стены, пол).
+* PhysicsComponentMotionType.Kinematic - Управляется кодом.
+* PhysicsComponentMotionType.Dynamic - Полноценное физическое тело (гравитация, импульсы).
 
+## Enum: EActivation
+Определяет, нужно ли активировать физическое тело при изменении параметров. Обычно используется при изменении позиции, формы или типа движения.
 
-PhysicsComponentMotionType.Kinematic
- Управляется кодом, но участвует в коллизиях.
-
-
-PhysicsComponentMotionType.Dynamic
- Полноценное физическое тело (гравитация, импульсы).
-
-
-Enum: EActivation
-Определяет, нужно ли активировать физическое тело при изменении параметров.
 Значения
-EActivation.DontActivate
-EActivation.Activate
-Обычно используется при изменении позиции, формы или типа движения.
-Тип: ShapeCreationSettings
-Настройки создания формы физического тела.
+* EActivation.DontActivate
+* EActivation.Activate
+
+## Тип: ShapeCreationSettings
+Настройки создания формы физического тела. Используется при замене формы тела во время игры.
+
 Конструктор
 settings = ShapeCreationSettings(shapeType)
+
 Поля
-shapeType — ComponentShapeType
-radius — радиус (для Sphere, Capsule, Cylinder)
-halfExtents — половинные размеры (для Box)
-halfCylinderHeight — половина высоты цилиндра
+* shapeType — ComponentShapeType
+* radius — радиус (для Sphere, Capsule, Cylinder)
+* halfExtents — половинные размеры (для Box)
+* halfCylinderHeight — половина высоты цилиндра(Capsule, Cylinder)
 
+## Тип: PhysicsComponentSettings
+Расширенные настройки физического компонента. Используется для полного контроля при создании физического компонента.
 
-Используется при замене формы тела во время игры.
-Тип: PhysicsComponentSettings
-Расширенные настройки физического компонента.
 Конструктор
 settings = PhysicsComponentSettings(entity, shapeType)
+
 Поля (основные)
-entity — Entity
-activate — EActivation
-motionType — PhysicsComponentMotionType
-layer — физический слой
-isTrigger — boolean
-gravityFactor — множитель гравитации
-shapeSettings — ShapeCreationSettings
-Используется для полного контроля при создании физического компонента.
-Тип: ShapeRef
+* entity — Entity
+* activate — EActivation
+* motionType — PhysicsComponentMotionType
+* layer — физический слой
+* isTrigger — boolean
+* gravityFactor — множитель гравитации
+* shapeSettings — ShapeCreationSettings
+
+## Тип: ShapeRef
 Ссылка на форму физического тела (read-only).
+
 Методы
-IsValid() → bool
-Get() → внутренний указатель (для движка)
-Таблица: Physics
+* IsValid() → bool
+* Get() → внутренний указатель (для движка)
+
+## Таблица: Physics
 Глобальная таблица для работы с физикой.
-Функция: Physics.CreateAttachPhysicsComponent
-Physics.CreateAttachPhysicsComponent(entity, shapeType)
-или
-Physics.CreateAttachPhysicsComponent(settings)
-Описание
+
+### Функция: Physics.CreateAttachPhysicsComponent
 Создаёт и присоединяет физический компонент к Entity.
- Если используется settings, позволяет задать все параметры тела сразу.
+Если используется settings, позволяет задать все параметры тела сразу.
+
+Physics.CreateAttachPhysicsComponent(entity, shapeType)
+
+Physics.CreateAttachPhysicsComponent(settings)
+
+Описание
+
 Пример
+```lua
 Physics.CreateAttachPhysicsComponent(e, ComponentShapeType.Box)
-Функция: Physics.HasPhysicsComponent
-has = Physics.HasPhysicsComponent(entity)
+```
+
+### Функция: Physics.HasPhysicsComponent
 Проверяет, есть ли у Entity физический компонент.
-Функция: Physics.DestroyPhysicsComponent
+
+```lua
+has = Physics.HasPhysicsComponent(entity)
+```
+
+### Функция: Physics.DestroyPhysicsComponent
 Physics.DestroyPhysicsComponent(entity)
 Удаляет физический компонент у Entity.
 Управление активностью тела
