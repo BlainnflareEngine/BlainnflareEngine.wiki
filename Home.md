@@ -24,7 +24,7 @@
 Пример использования
 ```lua
 local handle = Input.AddEventListener(InputEventType.KeyPressed, function(event)
-    if event.key == 32 then
+    if event.key == Key.Space then
         Log.Info("Space pressed")
     end
 end)
@@ -53,38 +53,52 @@ end)
 Глобальная таблица, содержащая функции для работы с вводом.
 
 ### Функция: Input.AddEventListener
-```lua
-local listenerHandle = Input.AddEventListener(eventType, callback)
-```
-Параметры
-  * eventType (InputEventType) 
-  * callback (function(event))
- Lua-функция, вызываемая при наступлении события.
-Возвращаемое значение
-listenerHandle (number)
- Уникальный идентификатор слушателя.
- Используется для последующего удаления слушателя через RemoveEventListener.
-
-Описание
 
 Регистрирует Lua-слушатель событий ввода.
  На стороне движка создаётся внутренний обработчик, который:
-преобразует нативное событие ввода в Lua-таблицу;
+преобразует событие ввода в Lua-таблицу;
 вызывает переданную Lua-функцию;
 
-# ⚠️ Важно
+```lua
+local listenerHandle = Input.AddEventListener(eventType, callback)
+```
+
+Параметры
+  * eventType (InputEventType) 
+  * callback (function(event))
+
+Возвращаемое значение:
+
+listenerHandle (number)
+
+Уникальный идентификатор слушателя.
+Используется для последующего удаления слушателя через RemoveEventListener.
+
+## ⚠️ Важно
 Слушатели не удаляются автоматически.
  Их необходимо явно удалять (обычно в OnDestroy), чтобы ИЗБЕЖАТЬ ПАДЕНИЯ ДВИЖКА.
 
-Структура объекта event
+### Структура объекта event
 
 В callback передаётся таблица event.
  Состав таблицы зависит от типа события.
 
 Общие поля
-event.type — числовое значение InputEventType
+* event.type — числовое значение InputEventType
+
 Клавиатура (KeyPressed, KeyReleased, KeyHeld)
-event.key — код клавиши (см. KeyCodes, используется как число)
+* event.key — код клавиши (см. KeyCodes, используется как число)
+
+Мышь — кнопки (MouseButtonPressed, MouseButtonReleased, MouseButtonHeld)
+* event.button — значение из MouseButton
+
+Мышь — движение (MouseMoved)
+* event.x — позиция курсора по X
+* event.y — позиция курсора по Y
+
+Мышь — прокрутка (MouseScrolled)
+* event.xOffset — горизонтальная прокрутка
+* event.yOffset — вертикальная прокрутка
 
 ```lua
 local handle = Input.AddEventListener(InputEventType.KeyHeld, function(event)
@@ -94,32 +108,18 @@ local handle = Input.AddEventListener(InputEventType.KeyHeld, function(event)
 end)
 ```
 
-Мышь — кнопки (MouseButtonPressed, MouseButtonReleased, MouseButtonHeld)
-event.button — значение из MouseButton
-Мышь — движение (MouseMoved)
-event.x — позиция курсора по X
-event.y — позиция курсора по Y
-Мышь — прокрутка (MouseScrolled)
-event.xOffset — горизонтальная прокрутка
-event.yOffset — вертикальная прокрутка
-
-
-
-Функция: Input.RemoveEventListener
+### Функция: Input.RemoveEventListener
 Input.RemoveEventListener(eventType, listenerHandle)
 Параметры
-eventType (InputEventType)
- Тип события, для которого был зарегистрирован слушатель.
-listenerHandle (number)
- Идентификатор, полученный из AddEventListener.
+* eventType (InputEventType) - Тип события, для которого был зарегистрирован слушатель.
+* listenerHandle (number) - Идентификатор, полученный из AddEventListener.
+
 Описание
 Удаляет ранее зарегистрированный слушатель событий ввода.
- После вызова:
-callback больше не будет вызываться;
-связанные ресурсы на стороне движка освобождаются.
-Пример
-local handle = nil
 
+Пример
+```lua
+local handle = nil
 function OnStart()
     handle = Input.AddEventListener(InputEventType.KeyPressed, function(event)
         Log.Info("Key pressed")
@@ -131,12 +131,12 @@ function OnDestroy()
         Input.RemoveEventListener(InputEventType.KeyPressed, handle)
     end
 end
-Рекомендации по использованию
-Всегда сохраняйте listenerHandle, возвращаемый AddEventListener.
-Всегда удаляйте слушатели в OnDestroy.
+```
 
+ВСЕГДА сохраняйте listenerHandle, возвращаемый AddEventListener.
+ВСЕГДА удаляйте слушатели.
 
-Physics
+# Physics
 Подсистема Physics предоставляет доступ к физическим компонентам сущностей, управлению телами, запросам состояния и событиям столкновений.
  Используется для:
 добавления физики на Entity;
