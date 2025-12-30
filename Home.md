@@ -224,8 +224,6 @@ Physics.CreateAttachPhysicsComponent(entity, shapeType)
 
 Physics.CreateAttachPhysicsComponent(settings)
 
-Описание
-
 Пример
 ```lua
 Physics.CreateAttachPhysicsComponent(e, ComponentShapeType.Box)
@@ -233,255 +231,167 @@ Physics.CreateAttachPhysicsComponent(e, ComponentShapeType.Box)
 
 ### Функция: Physics.HasPhysicsComponent
 Проверяет, есть ли у Entity физический компонент.
-
 ```lua
-has = Physics.HasPhysicsComponent(entity)
+local has = Physics.HasPhysicsComponent(entity)
 ```
 
 ### Функция: Physics.DestroyPhysicsComponent
-Physics.DestroyPhysicsComponent(entity)
 Удаляет физический компонент у Entity.
-Управление активностью тела
-Physics.IsBodyActive(entity)
-Physics.ActivateBody(entity)
-Physics.DeactivateBody(entity)
-BodyGetter
-getter = Physics.GetBodyGetter(entity)
+```lua
+Physics.DestroyPhysicsComponent(entity)
+```
+
+### Функции управления активностью тела
+* Physics.IsBodyActive(entity)
+* Physics.ActivateBody(entity)
+* Physics.DeactivateBody(entity)
+
+### BodyGetter
 Возвращает объект-доступ только для чтения, позволяющий получить текущее состояние физического тела.
+```lua
+getter = Physics.GetBodyGetter(entity)
+```
+
 Основные методы
-GetPosition()
-GetRotation()
-GetVelocity()
-GetAngularVelocity()
-GetMotionType()
-GetGravityFactor()
-GetShape()
-GetShapeType()
-BodyUpdater
-updater = Physics.GetBodyUpdater(entity)
+* GetPosition()
+* GetRotation()
+* GetVelocity()
+* GetAngularVelocity()
+* GetMotionType()
+* GetGravityFactor()
+* GetShape()
+* GetShapeType()
+
+### BodyUpdater
 Возвращает объект для изменения состояния физического тела.
+```lua
+updater = Physics.GetBodyUpdater(entity)
+```
+
 Основные методы управления
-SetPosition(position, activation)
-SetRotation(rotation, activation)
-SetVelocity(velocity)
-AddVelocity(delta)
-AddImpulse(impulse)
-AddAngularImpulse(impulse)
-AddForce(force)
-SetMotionType(motionType, activation)
-SetGravityFactor(value)
-Управление формой
-SetSphereShapeSettings(radius)
-SetBoxShapeSettings(halfExtents)
-SetCapsuleShapeSettings(halfHeight, radius)
-SetCylinderShapeSettings(halfHeight, radius)
-ReplaceBodyShape(shapeSettings, activation)
-Функция: Physics.CastRay
-result = Physics.CastRay(origin, direction)
+* SetPosition(position, activation)
+* SetRotation(rotation, activation)
+* SetVelocity(velocity)
+* AddVelocity(delta)
+* AddImpulse(impulse)
+* AddAngularImpulse(impulse)
+* AddForce(force)
+* SetMotionType(motionType, activation)
+* SetGravityFactor(value)
+* Управление формой
+* SetSphereShapeSettings(radius)
+* SetBoxShapeSettings(halfExtents)
+* SetCapsuleShapeSettings(halfHeight, radius)
+* SetCylinderShapeSettings(halfHeight, radius)
+* ReplaceBodyShape(shapeSettings, activation)
+
+### Функция: Physics.CastRay
+```lua
+local result = Physics.CastRay(origin, direction)
+```
+
 Возвращает
-?nil, если ничего не пересечено
-RayCastResult, если есть попадание
+* nil, если ничего не пересечено (наверно)
+* RayCastResult, если есть попадание
 
 
-Используется для:
-проверки линии видимости;
+## Структура PhysicsEvent
+* event.eventType — PhysicsEventType
+* event.entity1 — UUID первой Entity
+* event.entity2 — UUID второй Entity
 
-
-стрельбы;
-
-
-взаимодействия с миром.
-
-
-
-Физические события
-Функция: Physics.AddEventListener
-listenerHandle = Physics.AddEventListener(eventType, callback)
-
-Структура event
-event.eventType — PhysicsEventType
-
-
-event.entity1 — UUID первой Entity
-
-
-event.entity2 — UUID второй Entity
-
-
+```lua
 Пример
-Physics.AddEventListener(PhysicsEventType.CollisionStarted, function(event)
+function OnCollisionEnded(event)
     local scene = Engine.GetActiveScene()
-    local e1 = scene:GetEntityWithUUID(event.entity1)
-    local e2 = scene:GetEntityWithUUID(event.entity2)
-end)
+    local e1uuid = event.entity1
+    local e2uuid = event.entity2
+    local e1 = scene:GetEntityWithUUID(e1uuid)
+    local e2 = scene:GetEntityWithUUID(e2uuid)
+end
+```
 
-
-Функция: Physics.RemoveEventListener
-Physics.RemoveEventListener(eventType, listenerHandle)
-
-Удаляет ранее добавленный слушатель физического события.
-⚠️ Обязательно вызывать в OnDestroy.
-
-Engine, Scene, Entity и компоненты (Lua API)
-Этот раздел описывает базовые сущности движка, с которыми работает большинство Lua-скриптов:
-доступ к движку и активной сцене;
-
-
-работа с Entity;
-
-
-добавление и управление компонентами.
-
-
-
-Engine
+# Engine
 Глобальная таблица Engine предоставляет доступ к состоянию движка и активной сцене.
-Таблица: Engine
 
-Функция: Engine.GetContentDirectory
-path = Engine.GetContentDirectory()
-
+## Таблица: Engine
+### Функция: Engine.GetContentDirectory
 Возвращает текущую директорию контента движка.
+```lua
+local path = Engine.GetContentDirectory()
+```
 
-Функция: Engine.SetContentDirectory
-Engine.SetContentDirectory(path)
-
-Устанавливает директорию контента.
-
-Функция: Engine.SetDefaultContentDirectory
-Engine.SetDefaultContentDirectory()
-
-Сбрасывает директорию контента к значению по умолчанию.
-
-Функция: Engine.GetActiveScene
+### Функция: Engine.GetActiveScene
+Возвращает активную сцену.⚠️ Большинство операций с Entity выполняется через активную сцену.
+```lua
 scene = Engine.GetActiveScene()
+```
 
-Возвращает активную сцену или nil, если сцена отсутствует.
-⚠️ Большинство операций с Entity выполняется через активную сцену.
+## Компоненты
 
-Функция: Engine.ClearActiveScene
-Engine.ClearActiveScene()
-
-Удаляет активную сцену.
-Компоненты
-Компоненты добавляют Entity данные и поведение.
- Entity может иметь несколько компонентов разных типов.
-
-IDComponent (только чтение)
-Содержит уникальный идентификатор Entity.
+### IDComponent
+Содержит уникальный идентификатор uuid Entity.
 Поля
-ID — UUID Entity (строка)
+* ID — UUID Entity (строка)
 
+### TagComponent
+Используется для логической маркировки Entity (игрок, враг, триггер и т.д.). По умолчанию создается при создании Entity.
 
-
-TagComponent
-Используется для логической маркировки Entity (игрок, враг, триггер и т.д.).
 Добавление
 entity:AddTagComponent("PlayerEntity")
 
 Методы
-GetTagComponent()
+* GetTagComponent()
+* HasTagComponent()
+* RemoveTagComponent()
 
-
-HasTagComponent()
-
-
-RemoveTagComponent()
-
-
-Поле
-Tag — строка
-
-
+```lua
 if entity:HasTagComponent() then
     if entity:GetTagComponent().Tag == "PlayerEntity" then
         -- логика игрока
     end
 end
+```
 
-
-TransformComponent
+### TransformComponent
 Определяет положение, вращение и масштаб Entity.
-Добавление
-entity:AddTransformComponent()
 
-Проверка и получение
-entity:HasTransformComponent()
-tc = entity:GetTransformComponent()
+Методы
+* AddTransformComponent()
+* HasTransformComponent()
+* GetTransformComponent()
 
-Основные методы
-GetTranslation()
+Основные методы TransformComponent
+* GetTranslation()
+* SetTranslation(vec3)
+* GetRotationEuler()
+* SetRotationEuler(vec3)
+* GetScale()
+* SetScale(vec3)
+* GetTransform()
+* SetTransform(matrix)
 
-
-SetTranslation(vec3)
-
-
-GetRotationEuler()
-
-
-SetRotationEuler(vec3)
-
-
-GetScale()
-
-
-SetScale(vec3)
-
-
-GetTransform()
-
-
-SetTransform(matrix)
-
-
-Используется для:
-перемещения объектов;
-
-
-визуального позиционирования;
-
-
-синхронизации с физикой.
-
-
-
-MeshComponent
+### MeshComponent
 Отвечает за визуальное представление Entity.
-Проверка и удаление
-entity:HasMeshComponent()
-entity:RemoveMeshComponent()
-
-Получение
-mesh = entity:GetMeshComponent()
 
 Методы
-GetHandleIndex() — возвращает индекс меша в системе ресурсов
+* Добавление через сцену
+* HasMeshComponent()
+* RemoveMeshComponent()
+* GetMeshComponent()
 
+Методы MeshComponent
+* GetHandleIndex() — возвращает индекс меша в системе ресурсов
 
-⚠️ Добавление MeshComponent обычно происходит через Scene, а не напрямую.
-
-ScriptingComponent
+### ScriptingComponent
 Хранит Lua-скрипты, прикреплённые к Entity.
-Добавление
-entity:AddScriptingComponent()
-
-Проверка и получение
-entity:HasScriptingComponent()
-sc = entity:GetScriptingComponent()
 
 Методы
-ListScripts() — возвращает список UUID прикреплённых скриптов
+* AddScriptingComponent()
+* HasScriptingComponent()
+* GetScriptingComponent()
 
-
-Используется для:
-отладки;
-
-
-динамического управления скриптами.
-
-
-
-PhysicsComponent (ограниченно)
+### PhysicsComponent 
 Получение
 pc = entity:GetPhysicsComponent()
 
