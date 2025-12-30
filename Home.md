@@ -22,11 +22,13 @@
 * InputEventType.KeyHeld
 
 Пример использования
+```
 Input.AddEventListener(InputEventType.KeyPressed, function(event)
     if event.key == 32 then
         Log.Info("Space pressed")
     end
 end)
+```
 
 Enum: MouseButton
 Используется в событиях мыши.
