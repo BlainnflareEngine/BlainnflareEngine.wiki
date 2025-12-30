@@ -1,4 +1,4 @@
-Welcome to the BlainnflareEngine wiki!
+# Welcome to the BlainnflareEngine wiki!
 
 Видео тут: [blainnflare_showcase.mp4](https://drive.google.com/file/d/1BbJASKPNuBct_w8ygHEzsawFQ1esSUP-/view?usp=drive_link)
 
@@ -6,29 +6,23 @@ Welcome to the BlainnflareEngine wiki!
 
 Желтый - тип необходимо проверить, возможно перенести в категорию красных.
 
-Input 
+## Input 
 
 Подсистема Input позволяет подписываться на события клавиатуры и мыши из Lua-скриптов.
  Скрипт может добавлять и удалять слушатели (event listeners), которые вызываются движком при возникновении соответствующих событий ввода.
 
-Enum: InputEventType
+### Enum: InputEventType
 
 Тип события ввода, на которое можно подписаться.
 
 Значения
-
 * InputEventType.MouseMoved
 * InputEventType.MouseScrolled - Прокрутка колеса мыши.
 * InputEventType.MouseButtonPressed
-
 * InputEventType.MouseButtonReleased
-
 * InputEventType.MouseButtonHeld
-
 * InputEventType.KeyPressed
-
 * InputEventType.KeyReleased
-
 * InputEventType.KeyHeld
 
 Пример использования
