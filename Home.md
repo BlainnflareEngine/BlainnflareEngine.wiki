@@ -57,39 +57,42 @@ end)
 local listenerHandle = Input.AddEventListener(eventType, callback)
 ```
 Параметры
-* * eventType (InputEventType) 
-* * callback (function(event))
+  * eventType (InputEventType) 
+  * callback (function(event))
  Lua-функция, вызываемая при наступлении события.
 Возвращаемое значение
 listenerHandle (number)
  Уникальный идентификатор слушателя.
  Используется для последующего удаления слушателя через RemoveEventListener.
+
 Описание
+
 Регистрирует Lua-слушатель событий ввода.
  На стороне движка создаётся внутренний обработчик, который:
 преобразует нативное событие ввода в Lua-таблицу;
 вызывает переданную Lua-функцию;
 
-
-автоматически логирует ошибки Lua, если callback завершился с ошибкой.
-
-
-⚠️ Важно: слушатели не удаляются автоматически.
+# ⚠️ Важно
+Слушатели не удаляются автоматически.
  Их необходимо явно удалять (обычно в OnDestroy), чтобы ИЗБЕЖАТЬ ПАДЕНИЯ ДВИЖКА.
+
 Структура объекта event
+
 В callback передаётся таблица event.
- Состав таблицы зависит от типа события:
+ Состав таблицы зависит от типа события.
+
 Общие поля
 event.type — числовое значение InputEventType
 Клавиатура (KeyPressed, KeyReleased, KeyHeld)
 event.key — код клавиши (см. KeyCodes, используется как число)
 
-
-Input.AddEventListener(InputEventType.KeyHeld, function(event)
-    if event.key == 87 then -- W
+```lua
+local handle = Input.AddEventListener(InputEventType.KeyHeld, function(event)
+    if event.key == Key.W then
         -- движение вперёд
     end
 end)
+```
 
 Мышь — кнопки (MouseButtonPressed, MouseButtonReleased, MouseButtonHeld)
 event.button — значение из MouseButton
