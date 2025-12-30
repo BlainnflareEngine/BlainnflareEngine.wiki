@@ -2,12 +2,12 @@
 
 Видео тут: [blainnflare_showcase.mp4](https://drive.google.com/file/d/1BbJASKPNuBct_w8ygHEzsawFQ1esSUP-/view?usp=drive_link)
 
-## Input 
+# Input 
 
 Подсистема Input позволяет подписываться на события клавиатуры и мыши из Lua-скриптов.
  Скрипт может добавлять и удалять слушатели (event listeners), которые вызываются движком при возникновении соответствующих событий ввода.
 
-### Enum: InputEventType
+## Enum: InputEventType
 
 Тип события ввода, на которое можно подписаться.
 
@@ -42,7 +42,7 @@ end)
 
 Пример
 ```lua
-Input.AddEventListener(InputEventType.MouseButtonPressed, function(event)
+local handle = Input.AddEventListener(InputEventType.MouseButtonPressed, function(event)
     if event.button == MouseButton.Left then
         Log.Info("Left mouse button pressed")
     end
@@ -52,11 +52,13 @@ end)
 ## Таблица: Input
 Глобальная таблица, содержащая функции для работы с вводом.
 
-Функция: Input.AddEventListener
-listenerHandle = Input.AddEventListener(eventType, callback)
+### Функция: Input.AddEventListener
+```lua
+local listenerHandle = Input.AddEventListener(eventType, callback)
+```
 Параметры
-eventType (InputEventType) 
-callback (function(event))
+* * eventType (InputEventType) 
+* * callback (function(event))
  Lua-функция, вызываемая при наступлении события.
 Возвращаемое значение
 listenerHandle (number)
