@@ -2,10 +2,6 @@
 
 Видео тут: [blainnflare_showcase.mp4](https://drive.google.com/file/d/1BbJASKPNuBct_w8ygHEzsawFQ1esSUP-/view?usp=drive_link)
 
-Красный цвет типов и функций значит, что API будет убран из lua.
-
-Желтый - тип необходимо проверить, возможно перенести в категорию красных.
-
 ## Input 
 
 Подсистема Input позволяет подписываться на события клавиатуры и мыши из Lua-скриптов.
@@ -31,6 +27,7 @@ Input.AddEventListener(InputEventType.KeyPressed, function(event)
         Log.Info("Space pressed")
     end
 end)
+
 Enum: MouseButton
 Используется в событиях мыши.
 Значения
