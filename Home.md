@@ -22,30 +22,36 @@
 * InputEventType.KeyHeld
 
 Пример использования
-```
-Input.AddEventListener(InputEventType.KeyPressed, function(event)
+```lua
+local handle = Input.AddEventListener(InputEventType.KeyPressed, function(event)
     if event.key == 32 then
         Log.Info("Space pressed")
     end
 end)
 ```
 
-Enum: MouseButton
+## Enum: MouseButton
 Используется в событиях мыши.
+
 Значения
-MouseButton.Left
-MouseButton.Right
-MouseButton.Middle
-MouseButton.X1
-MouseButton.X2
+* MouseButton.Left
+* MouseButton.Right
+* MouseButton.Middle
+* MouseButton.X1
+* MouseButton.X2
+
 Пример
+```lua
 Input.AddEventListener(InputEventType.MouseButtonPressed, function(event)
     if event.button == MouseButton.Left then
         Log.Info("Left mouse button pressed")
     end
 end)
-Таблица: Input
+```
+
+## Таблица: Input
 Глобальная таблица, содержащая функции для работы с вводом.
+
 Функция: Input.AddEventListener
 listenerHandle = Input.AddEventListener(eventType, callback)
 Параметры
