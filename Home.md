@@ -393,26 +393,30 @@ end
 
 ### PhysicsComponent 
 Получение
+```lua
 pc = entity:GetPhysicsComponent()
+```
 
 ⚠️ Добавление PhysicsComponent напрямую через Entity не поддерживается.
- Используйте функции из таблицы Physics:
-Physics.CreateAttachPhysicsComponent(entity, ComponentShapeType.Box)
 
+ Используйте функции из таблицы Physics:
+```lua
+Physics.CreateAttachPhysicsComponent(entity, ComponentShapeType.Box)
+```
 
 Типичный шаблон работы с Entity
+```lua
 local scene = Engine.GetActiveScene()
 local e = scene:GetEntityWithUUID(OwningEntity)
 
 if not e:HasTransformComponent() then
     e:AddTransformComponent()
 end
+```
 
-e:AddTagComponent("Interactable")
-
-\Scene (Lua API)
+#Scene
 Scene — это контейнер всех Entity в текущем уровне.
- Через сцену выполняются все основные операции с сущностями: создание, поиск, удаление и работа с иерархией.
+ Через сцену выполняются все основные операции с сущностями: создание, поиск, работа с иерархией.
 Сцена обычно получается через Engine.GetActiveScene().
 
 Получение активной сцены
