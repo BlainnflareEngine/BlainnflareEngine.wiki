@@ -327,14 +327,14 @@ local path = Engine.GetContentDirectory()
 scene = Engine.GetActiveScene()
 ```
 
-## Компоненты
+# Компоненты
 
-### IDComponent
+## IDComponent
 Содержит уникальный идентификатор uuid Entity.
 Поля
 * ID — UUID Entity (строка)
 
-### TagComponent
+## TagComponent
 Используется для логической маркировки Entity (игрок, враг, триггер и т.д.). По умолчанию создается при создании Entity.
 
 Добавление
@@ -353,7 +353,7 @@ if entity:HasTagComponent() then
 end
 ```
 
-### TransformComponent
+## TransformComponent
 Определяет положение, вращение и масштаб Entity.
 
 Методы
@@ -371,7 +371,7 @@ end
 * GetTransform()
 * SetTransform(matrix)
 
-### MeshComponent
+## MeshComponent
 Отвечает за визуальное представление Entity.
 
 Методы
@@ -383,7 +383,7 @@ end
 Методы MeshComponent
 * GetHandleIndex() — возвращает индекс меша в системе ресурсов
 
-### ScriptingComponent
+## ScriptingComponent
 Хранит Lua-скрипты, прикреплённые к Entity.
 
 Методы
@@ -391,11 +391,13 @@ end
 * HasScriptingComponent()
 * GetScriptingComponent()
 
-### PhysicsComponent 
+## PhysicsComponent 
 Получение
 ```lua
 pc = entity:GetPhysicsComponent()
 ```
+
+## AIControllerComponent - TODO
 
 ⚠️ Добавление PhysicsComponent напрямую через Entity не поддерживается.
 
@@ -417,97 +419,43 @@ end
 #Scene
 Scene — это контейнер всех Entity в текущем уровне.
  Через сцену выполняются все основные операции с сущностями: создание, поиск, работа с иерархией.
-Сцена обычно получается через Engine.GetActiveScene().
 
 Получение активной сцены
+```lua
 scene = Engine.GetActiveScene()
-
-Описание
-Возвращает текущую активную сцену или nil, если сцена не загружена.
-⚠️ Всегда проверяйте результат перед использованием.
-local scene = Engine.GetActiveScene()
-if not scene then return end
-
+```
 
 Создание Entity
 Функция: Scene:CreateEntity
-entity = scene:CreateEntity(name, withUUID)
 
-Параметры
-name (string)
- Имя Entity (для отладки и редактора).
-
-
-withUUID (boolean)
- Если true, Entity получает стабильный UUID (используется в скриптах и сохранениях).
-
-
-Возвращает
-Entity — созданную сущность.
-
-
-Пример
+entity = scene:CreateEntity(name, bool onSceneChanged)
+```lua
 local enemy = scene:CreateEntity("Enemy", true)
-enemy:AddTransformComponent()
-enemy:AddTagComponent("Enemy")
-
+```
 
 Удаление Entity
 Функция: Scene:DestroyEntity
+```lua
 scene:DestroyEntity(entity)
+```
 
-Описание
 Полностью удаляет Entity из сцены:
 уничтожаются все компоненты;
-
-
-разрываются связи с детьми;
-
-
-физические и скриптовые ресурсы освобождаются.
-
-
 ⚠️ После удаления Entity становится невалидной.
 
 Поиск Entity по UUID
 Функция: Scene:GetEntityWithUUID
 entity = scene:GetEntityWithUUID(uuid)
 
-Параметры
-uuid (string) — UUID Entity.
-
-
-Возвращает
-Entity, если найдена
-
-
-невалидную Entity, если не найдена
-
-
 Пример
+```lua
 local e = scene:GetEntityWithUUID(OwningEntity)
 if e:IsValid() then
     Log.Info("Owner entity found")
 end
+```
 
-
-Проверка валидности Entity
-if entity:IsValid() then
-    -- можно работать
-end
-
-Используйте всегда при работе с:
-событиями;
-
-
-сохранёнными ссылками;
-
-
-результатами поиска.
-
-
-
-Иерархия Entity в сцене
+## Иерархия Entity в сцене
 Сцена поддерживает иерархию родитель–потомок.
 Получение родителя
 parentUUID = entity:GetParentUUID()
