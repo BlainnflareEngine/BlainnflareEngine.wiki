@@ -1,4 +1,4 @@
-# Полная документация по AI системе движка Blainn, включающей Decision Making (Utility AI + Behavior Trees) и Perception System.
+# Документация по AI системе движка Blainnflare
 
 ## Архитектура  
 <img width="321" height="322" alt="AI system drawio" src="https://github.com/user-attachments/assets/a1979850-13c3-4781-9841-b23f0aac97d4" />
