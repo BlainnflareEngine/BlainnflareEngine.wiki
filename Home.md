@@ -416,6 +416,14 @@ if not e:HasTransformComponent() then
 end
 ```
 
+Из редактора можно скопировать UUID сущности и сохранить эту строку в качестве переменной в Lua скрипте. После чего её можно найти:
+```lua
+local customID = "5e1bb2cd-3ea3-46aa-97f8-340c8f95b52f"
+local scene = Engine.GetActiveScene()
+local e = scene:GetEntityWithUUID(customID)
+```
+Это замена привычной сериализации из Unity или Unreal Engine
+
 #Scene
 Scene — это контейнер всех Entity в текущем уровне.
  Через сцену выполняются все основные операции с сущностями: создание, поиск, работа с иерархией.
