@@ -148,12 +148,6 @@ end
 Значения
 * PhysicsEventType.CollisionStarted - Начало столкновения двух физических тел.
 * PhysicsEventType.CollisionEnded - Окончание столкновения.
-Пример
-```lua
-local handle = Physics.AddEventListener(PhysicsEventType.CollisionStarted, function(event)
-    Log.Info("Collision started between " .. event.entity1 .. " and " .. event.entity2)
-end)
-```
 
 ## Enum: ComponentShapeType
 Тип формы физического компонента. Используется при создании физического компонента или формы тела.
