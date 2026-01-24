@@ -4,9 +4,11 @@
 
 ## Обмен данных между скриптами
 ```lua
+function OnUpdate(deltaTime)
     savedDeltaTime = deltaTime
 
     local scene = Engine.GetActiveScene()
+
     local e = scene:TryGetEntityWithTag("knopka")
     if not e:IsValid() then
         return
@@ -19,4 +21,7 @@
     else
         Log.Warn(tostring(val))
     end
+    Scripting.SetValueInScript(scriptUuid,"abobus", "sobaka")
+end
+
 ```
