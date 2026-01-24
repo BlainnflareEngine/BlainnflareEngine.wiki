@@ -12,6 +12,67 @@
 ## OwningEntity
 В каждом скрипте определена переменная OwningEntity, которая является строкой uuid entity, на которой висит этот скрипт. С помощью него можно получить сам entity через active scene движка (см. Scene)
 
+## Структура Lua-скрипта
+
+Типичный Lua-скрипт может определять следующие функции:
+
+```lua
+function OnStart()
+end
+
+function OnUpdate(dt)
+end
+
+function OnDestroy()
+end
+
+function OnCollisionStarted(event)
+end
+
+function OnCollisionEnded(event)
+end
+```
+OnStart — вызывается при загрузке скрипта (если callOnStart = true)
+
+OnUpdate — вызывается каждый кадр
+
+OnDestroy — вызывается при выгрузке скрипта или удалении сущности
+
+OnCollisionStarted и OnCollisionEnded — вызываются при получении ивентов столкновений
+
+Примечания по безопасности и времени жизни
+
+Все значения, полученные через GetValueFromScript, живут пока существует Lua-окружение скрипта.
+
+Каждый скрипт изолирован собственным environment.
+
+## Обмен данных между скриптами
+
+Пример
+
+```lua
+function OnUpdate(deltaTime)
+    savedDeltaTime = deltaTime
+
+    local scene = Engine.GetActiveScene()
+
+    local e = scene:TryGetEntityWithTag("knopka")
+    if not e:IsValid() then
+        return
+    end
+
+    local scriptUuid = Scripting.ListScripts(e)[1]
+    local val = Scripting.GetValueFromScript(scriptUuid, "abobus")
+    if val == nil then
+        Log.Warn("abobus is nil for script " .. tostring(scriptUuid))
+    else
+        Log.Warn(tostring(val))
+    end
+    Scripting.SetValueInScript(scriptUuid,"abobus", "sobaka")
+end
+
+```
+
 ## Таблица Scripting
 
 Все функции доступны через глобальную таблицу Scripting.
@@ -91,10 +152,11 @@ local scripts = Scripting.ListScripts(entity)
 scripts — table (массив строк UUID)
 
 Пример:
-
+```lua
 for id in Scripting.ListScripts(entity) do
     Log.Info(id)
 end
+```
 
 ### Функция: GetValueFromScript
 
@@ -106,9 +168,8 @@ local value = Scripting.GetValueFromScript(scriptId, valueName)
 
 Параметры:
 
-scriptId — string (UUID скрипта)
-
-valueName — string, имя глобальной переменной в скрипте
+* scriptId — string (UUID скрипта)
+* valueName — string, имя глобальной переменной в скрипте
 
 Возвращает:
 
@@ -124,11 +185,9 @@ Scripting.SetValueInScript(scriptId, valueName, value)
 
 Параметры:
 
-scriptId — string (UUID скрипта)
-
-valueName — string
-
-value — Lua-значение любого поддерживаемого типа
+* scriptId — string (UUID скрипта)
+* valueName — string
+* value — Lua-значение любого поддерживаемого типа
 
 Примечания:
 
@@ -150,15 +209,14 @@ success = script:Load(path, owningEntity)
 
 Параметры:
 
-path — string
-
-owningEntity — Entity
+* path — string
+* owningEntity — Entity
 
 Возвращает:
 
 success — boolean
 
-G### etScriptPath
+GetScriptPath
 
 Возвращает путь к скрипту.
 ```lua
@@ -181,62 +239,3 @@ local id = script:GetId()
 
 id — string (UUID)
 
-## Структура Lua-скрипта
-
-Типичный Lua-скрипт может определять следующие функции:
-
-function OnStart()
-end
-
-function OnUpdate(dt)
-end
-
-function OnDestroy()
-end
-
-function OnCollisionStarted(event)
-end
-
-function OnCollisionEnded(event)
-end
-
-OnStart — вызывается при загрузке скрипта (если callOnStart = true)
-
-OnUpdate — вызывается каждый кадр
-
-OnDestroy — вызывается при выгрузке скрипта или удалении сущности
-
-OnCollisionStarted и OnCollisionEnded — вызываются при получении ивентов столкновений
-
-Примечания по безопасности и времени жизни
-
-Все значения, полученные через GetValueFromScript, живут пока существует Lua-окружение скрипта.
-
-Каждый скрипт изолирован собственным environment.
-
-## Обмен данных между скриптами
-
-Пример
-
-```lua
-function OnUpdate(deltaTime)
-    savedDeltaTime = deltaTime
-
-    local scene = Engine.GetActiveScene()
-
-    local e = scene:TryGetEntityWithTag("knopka")
-    if not e:IsValid() then
-        return
-    end
-
-    local scriptUuid = Scripting.ListScripts(e)[1]
-    local val = Scripting.GetValueFromScript(scriptUuid, "abobus")
-    if val == nil then
-        Log.Warn("abobus is nil for script " .. tostring(scriptUuid))
-    else
-        Log.Warn(tostring(val))
-    end
-    Scripting.SetValueInScript(scriptUuid,"abobus", "sobaka")
-end
-
-```
