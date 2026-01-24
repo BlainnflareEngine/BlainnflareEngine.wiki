@@ -1,4 +1,4 @@
-Common Types (Lua API)
+# Common Types
 Раздел Common Types содержит базовые математические и вспомогательные типы, доступные во всех Lua-скриптах движка.
  Эти типы используются практически во всех подсистемах: Transform, Physics, Rendering, Camera, Input, AI и т.д.
 Сюда входят:
@@ -302,157 +302,20 @@ ToEuler() → Vec3
 Mat4Identity
  Глобально доступная единичная матрица.
 
-
-
-Plane
-Математическая плоскость.
-Создание
-p = Plane()
-
-Методы / Свойства
-Normal() → Vec3
-
-
-SetNormal(vec3)
-
-
-D() → float
-
-
-SetD(value)
-
-
-Операторы
-a == b
-
-
-
-Rect
-Прямоугольник (2D).
-Создание
-r = Rect()
-r = Rect(x, y, width, height)
-
-Поля
-x
-
-
-y
-
-
-width
-
-
-height
-
-
-Операторы
-a == b
-
-
-
-Ray
-Луч в 3D-пространстве.
-Создание
-ray = Ray()
-ray = Ray(position, direction)
-
-Поля
-position — Vec3
-
-
-direction — Vec3
-
-
-Операторы
-a == b
-
-
-Используется, например, в raycast-запросах.
-
-Viewport
-Описание области экрана.
-Создание
-vp = Viewport()
-vp = Viewport(x, y, width, height)
-
-Поля
-x
-
-
-y
-
-
-width
-
-
-height
-
-
-minDepth
-
-
-maxDepth
-
-
-Операторы
-a == b
-
-
-
-Color
-Цвет в формате RGBA.
-Создание
-c = Color()
-c = Color(r, g, b, a)
-
-Свойства
-R
-
-
-G
-
-
-B
-
-
-A
-
-
-Методы
-ToVector3() → Vec3
-
-
-ToVector4() → Vec4
-
-
-Операторы
-a == b
-
-
-
 Log
 Глобальная таблица для логирования.
 Функции
-Log.Trace(message)
 
-
-Log.Debug(message)
-
-
-Log.Info(message)
-
-
-Log.Warn(message)
-
-
-Log.Error(message)
-
-
-Log.Fatal(message)
-
+* Log.Trace(message)
+* Log.Debug(message)
+* Log.Info(message)
+* Log.Warn(message)
+* Log.Error(message)
+* Log.Fatal(message)
 
 Пример
+```lua
 Log.Info("Player spawned")
 Log.Warn("Low health")
 Log.Error("Failed to load resource")
+```
