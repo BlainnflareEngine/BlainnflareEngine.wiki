@@ -26,7 +26,7 @@ Scripting.CreateAttachScriptingComponent(entity)
 
 Параметры:
 
-entity — Entity
+* entity — Entity
 
 ### Функция: DestroyScriptingComponent
 
@@ -38,7 +38,7 @@ Scripting.DestroyScriptingComponent(entity)
 
 Параметры:
 
-entity — Entity
+* entity — Entity
 
 ### Функция: LoadScript
 
@@ -49,15 +49,13 @@ scriptId = Scripting.LoadScript(entity, path, callOnStart)
 
 Параметры:
 
-entity — Entity
-
-path — string, путь к Lua-файлу
-
-callOnStart — boolean, вызывать ли OnStart сразу после загрузки
+* entity — Entity
+* path — string, путь к Lua-файлу
+* callOnStart — boolean, вызывать ли OnStart сразу после загрузки
 
 Возвращает:
 
-scriptId — string (UUID скрипта), либо nil при ошибке
+* scriptId — string (UUID скрипта), либо nil при ошибке
 
 Примечания:
 
@@ -75,8 +73,7 @@ Scripting.UnloadScript(scriptId)
 
 Параметры:
 
-scriptId — string (UUID скрипта)
-
+* scriptId — string (UUID скрипта)
 
 ### Функция: ListScripts
 
@@ -87,7 +84,7 @@ local scripts = Scripting.ListScripts(entity)
 
 Параметры:
 
-entity — Entity
+* entity — Entity
 
 Возвращает:
 
