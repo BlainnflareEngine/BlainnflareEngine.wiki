@@ -59,14 +59,14 @@ v = Vec3:new(x, y, z)
 
 
 ### Методы
-Length() → float
-LengthSquared() → float
-Normalize()
-Dot(other) → float
-Cross(other) → Vec3
-Distance(a, b) → float (static)
-Clamp(min, max)
-Lerp(a, b, float t) → Vec3 (static)
+* Length() → float
+* LengthSquared() → float
+* Normalize()
+* Dot(other) → float
+* Cross(other) → Vec3
+* Distance(a, b) → float (static)
+* Clamp(min, max)
+* Lerp(a, b, float t) → Vec3 (static)
 
 ## Vec4
 Четырёхмерный вектор.
@@ -91,12 +91,12 @@ v = Vec4:new(x, y, z, w)
 * a == b
 
 ### Методы
-Length()
-LengthSquared()
-Normalize()
-Dot(other)
-Distance(a, b) 
-Lerp(a, b, t) 
+* Length()
+* LengthSquared()
+* Normalize()
+* Dot(other)
+* Distance(a, b) 
+* Lerp(a, b, t) 
 
 ## Quat (Quaternion)
 Кватернион, используется для представления вращений.
@@ -113,66 +113,44 @@ q = Quat:new(x, y, z, w)
 * w
 
 Операторы
-a * b — композиция вращений
-a == b
+* a * b — композиция вращений
+* a == b
 
-Методы
-Normalize() Нормализует кватернион inplace.
+### Методы
+* Normalize() Нормализует кватернион inplace.
+* GetNormalized() → Quat Возвращает нормализованную копию.
+* Dot(other) → float
+* Conjugate() → Quat
+* Inverse() → Quat
 
-GetNormalized() → Quat Возвращает нормализованную копию.
-Dot(other) → float
-Conjugate() → Quat
-Inverse() → Quat
-
-
-
-## Mat4 (Matrix 4×4)
+## Mat4 (Matrix 4×4) - не тестировано
 Матрица 4×4, используется для трансформаций.
-Создание
-m = Mat4()
 
+Создание
+```lua
+m = Mat4:new()
+```
 Операторы
-a * b — умножение матриц
+* a * b — умножение матриц
 
 
 Фабричные функции
-Mat4.CreateTranslation(vec3)
+* Mat4:CreateTranslation(vec3)
+* Mat4:CreateScale(x, y, z)
+* Mat4:CreateScaleVec(vec3)
+* Mat4:CreateScaleUniform(s)
+* Mat4:CreateRotationX(rad)
+* Mat4:CreateRotationY(rad)
+* Mat4:CreateRotationZ(rad)
+* Mat4:CreateFromQuaternion(quat)
 
-
-Mat4.CreateScale(x, y, z)
-
-
-Mat4.CreateScaleVec(vec3)
-
-
-Mat4.CreateScaleUniform(s)
-
-
-Mat4.CreateRotationX(angle)
-
-
-Mat4.CreateRotationY(angle)
-
-
-Mat4.CreateRotationZ(angle)
-
-
-Mat4.CreateFromQuaternion(quat)
-
-
-Методы
-Transpose() → Mat4
-
-
-Invert() → Mat4
-
-
-ToEuler() → Vec3
-
+### Методы
+* Transpose() → Mat4
+* Invert() → Mat4
+* ToEuler() → Vec3
 
 Константы
-Mat4Identity
- Глобально доступная единичная матрица.
+Mat4:Mat4Identity Глобально доступная единичная матрица.
 
 Log
 Глобальная таблица для логирования.
