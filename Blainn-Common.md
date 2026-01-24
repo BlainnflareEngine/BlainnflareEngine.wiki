@@ -7,7 +7,7 @@
 * матрицы (Mat4);
 * система логирования (Log).
 
-Vec2
+## Vec2
 Двумерный вектор.
 Создание
 
@@ -20,55 +20,36 @@ local v = Vec2:new(x, y)
 * y
 
 Операторы
-a + b
-
-
-a - b
-
-
--a
-
-
-a * scalar
-
-
-a / scalar
-
-
-a == b
-
+* a + b
+* a - b
+* -a
+* a * scalar
+* a / scalar
+* a == b
 
 Методы
 Length() → float
  Длина вектора.
 
-
 LengthSquared() → float
- Квадрат длины (быстрее, без sqrt).
-
+ Квадрат длины.
 
 Normalize()
- Нормализует вектор на месте.
-
+ Нормализует вектор inplace.
 
 Dot(other) → float
  Скалярное произведение.
 
-
-Distance(a, b) → float (static)
+Distance(a, b) → float 
  Расстояние между двумя векторами.
-
 
 Clamp(min, max)
  Ограничивает компоненты в диапазоне.
 
-
-Lerp(a, b, t) → Vec2 (static)
+Lerp(a, b, float t) → Vec2
  Линейная интерполяция.
 
-
-
-Vec3
+## Vec3
 Трёхмерный вектор.
 Создание
 v = Vec3()
