@@ -159,8 +159,16 @@ local result = Physics.CastRay(origin, direction)
 * event.entity1 — UUID первой Entity
 * event.entity2 — UUID второй Entity
 
-```lua
 Пример
+```lua
+function OnCollisionStarted(event)
+    local scene = Engine.GetActiveScene()
+    local e1uuid = event.entity1
+    local e2uuid = event.entity2
+    local e1 = scene:GetEntityWithUUID(e1uuid)
+    local e2 = scene:GetEntityWithUUID(e2uuid)
+end
+
 function OnCollisionEnded(event)
     local scene = Engine.GetActiveScene()
     local e1uuid = event.entity1
