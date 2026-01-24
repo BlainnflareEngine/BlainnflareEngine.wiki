@@ -637,37 +637,6 @@ Log.Warn("Low health")
 Log.Error("Failed to load resource")
 
 
-Рекомендации
-Используйте LengthSquared() вместо Length() в условиях.
 
 
-Для вращений всегда используйте Quat, а не Vec3.
 
-
-Матрицы создавайте через фабричные функции (CreateTranslation, CreateScale).
-
-
-Normalize() изменяет объект — если нужна копия, используйте GetNormalized().
-
-
-Для отладки и логики используйте Log, а не print.
-
-
-WIP Обмен данных между скриптами
-```lua
-    savedDeltaTime = deltaTime
-
-    local scene = Engine.GetActiveScene()
-    local e = scene:TryGetEntityWithTag("knopka")
-    if not e:IsValid() then
-        return
-    end
-
-    local scriptUuid = Scripting.ListScripts(e)[1]
-    local val = Scripting.GetValueFromScript(scriptUuid, "abobus")
-    if val == nil then
-        Log.Warn("abobus is nil for script " .. tostring(scriptUuid))
-    else
-        Log.Warn(tostring(val))
-    end
-```
