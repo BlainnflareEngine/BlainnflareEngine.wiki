@@ -43,9 +43,9 @@ Scripting.DestroyScriptingComponent(entity)
 ### Функция: LoadScript
 
 Загружает Lua-скрипт и привязывает его к сущности.
-
+```lua
 scriptId = Scripting.LoadScript(entity, path, callOnStart)
-
+```
 
 Параметры:
 
