@@ -27,199 +27,106 @@ local v = Vec2:new(x, y)
 * a / scalar
 * a == b
 
-Методы
-Length() → float
- Длина вектора.
-
-LengthSquared() → float
- Квадрат длины.
-
-Normalize()
- Нормализует вектор inplace.
-
-Dot(other) → float
- Скалярное произведение.
-
-Distance(a, b) → float 
- Расстояние между двумя векторами.
-
-Clamp(min, max)
- Ограничивает компоненты в диапазоне.
-
-Lerp(a, b, float t) → Vec2
- Линейная интерполяция.
+### Методы
+* Length() → float Длина вектора.
+* LengthSquared() → float Квадрат длины.
+* Normalize() Нормализует вектор inplace.
+* Dot(other) → float Скалярное произведение.
+* Distance(a, b) → float Расстояние между двумя векторами.
+* Clamp(min, max) Ограничивает компоненты в диапазоне.
+* Lerp(a, b, float t) → Vec2 Линейная интерполяция.
 
 ## Vec3
 Трёхмерный вектор.
 Создание
-v = Vec3()
-v = Vec3(x, y, z)
 
-Также может автоматически создаваться из Lua-таблицы:
-v = { x = 1, y = 2, z = 3 }
+```lua
+v = Vec3:new(x, y, z)
+```
 
 Поля
-x
-
-
-y
-
-
-z
-
+* x
+* y
+* z
 
 Операторы
-a + b
+* a + b
+* a - b
+* -a
+* a * scalar
+* a / scalar
+* a == b
 
 
-a - b
-
-
--a
-
-
-a * scalar
-
-
-a / scalar
-
-
-a == b
-
-
-Методы
+### Методы
 Length() → float
-
-
 LengthSquared() → float
-
-
 Normalize()
-
-
 Dot(other) → float
-
-
 Cross(other) → Vec3
-
-
 Distance(a, b) → float (static)
-
-
 Clamp(min, max)
+Lerp(a, b, float t) → Vec3 (static)
 
-
-Lerp(a, b, t) → Vec3 (static)
-
-
-
-Vec4
+## Vec4
 Четырёхмерный вектор.
+
 Создание
-v = Vec4()
-v = Vec4(x, y, z, w)
+```lua
+v = Vec4:new(x, y, z, w)
+```
 
 Поля
-x
-
-
-y
-
-
-z
-
-
-w
-
+* x
+* y
+* z
+* w
 
 Операторы
-a + b
+* a + b
+* a - b
+* -a
+* a * scalar
+* a / scalar
+* a == b
 
-
-a - b
-
-
--a
-
-
-a * scalar
-
-
-a / scalar
-
-
-a == b
-
-
-Методы
+### Методы
 Length()
-
-
 LengthSquared()
-
-
 Normalize()
-
-
 Dot(other)
+Distance(a, b) 
+Lerp(a, b, t) 
 
-
-Distance(a, b) (static)
-
-
-Lerp(a, b, t) (static)
-
-
-
-Quat (Quaternion)
+## Quat (Quaternion)
 Кватернион, используется для представления вращений.
-Создание
-q = Quat()
-q = Quat(x, y, z, w)
 
-Также может быть создан из таблицы:
-q = { x = 0, y = 0, z = 0, w = 1 }
+Создание
+```lua
+q = Quat:new(x, y, z, w)
+```
 
 Поля
-x
-
-
-y
-
-
-z
-
-
-w
-
+* x
+* y
+* z
+* w
 
 Операторы
 a * b — композиция вращений
-
-
 a == b
 
-
 Методы
-Normalize()
- Нормализует кватернион на месте.
+Normalize() Нормализует кватернион inplace.
 
-
-GetNormalized() → Quat
- Возвращает нормализованную копию.
-
-
+GetNormalized() → Quat Возвращает нормализованную копию.
 Dot(other) → float
-
-
 Conjugate() → Quat
-
-
 Inverse() → Quat
 
 
 
-Mat4 (Matrix 4×4)
+## Mat4 (Matrix 4×4)
 Матрица 4×4, используется для трансформаций.
 Создание
 m = Mat4()
