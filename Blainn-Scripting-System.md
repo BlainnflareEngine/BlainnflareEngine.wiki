@@ -65,27 +65,25 @@ scriptId — string (UUID скрипта), либо nil при ошибке
 
 Один Entity может иметь несколько скриптов.
 
-Функция: UnloadScript
+### Функция: UnloadScript
 
 Выгружает ранее загруженный скрипт.
 
+```lua
 Scripting.UnloadScript(scriptId)
-
+```
 
 Параметры:
 
 scriptId — string (UUID скрипта)
 
-Примечания:
 
-Перед выгрузкой вызывается OnDestroy, если он существует.
-
-Функция: ListScripts
+### Функция: ListScripts
 
 Возвращает список идентификаторов всех скриптов, прикреплённых к сущности.
-
-scripts = Scripting.ListScripts(entity)
-
+```lua
+local scripts = Scripting.ListScripts(entity)
+```
 
 Параметры:
 
@@ -97,16 +95,17 @@ scripts — table (массив строк UUID)
 
 Пример:
 
-for i, id in ipairs(Scripting.ListScripts(entity)) do
-    print(id)
+for id in Scripting.ListScripts(entity) do
+    Log.Info(id)
 end
 
-Функция: GetValueFromScript
+### Функция: GetValueFromScript
 
 Получает значение из окружения скрипта.
 
-value = Scripting.GetValueFromScript(scriptId, valueName)
-
+```lua
+local value = Scripting.GetValueFromScript(scriptId, valueName)
+```
 
 Параметры:
 
@@ -118,18 +117,13 @@ valueName — string, имя глобальной переменной в скр
 
 Lua-значение любого типа (number, boolean, string, table, function) или nil
 
-Примечания:
-
-Возвращаемое значение — это sol::object, напрямую связанный с Lua.
-
-Для таблиц возвращается table, без копирования данных.
-
-Функция: SetValueInScript
+### Функция: SetValueInScript
 
 Устанавливает значение в окружении скрипта.
 
+```lua
 Scripting.SetValueInScript(scriptId, valueName, value)
-
+```
 
 Параметры:
 
@@ -143,18 +137,19 @@ value — Lua-значение любого поддерживаемого ти�
 
 Значение становится доступно в Lua-скрипте как глобальная переменная.
 
-Тип: LuaScript
+## Тип: LuaScript
 
 Пользовательский тип, представляющий загруженный Lua-скрипт.
 Используется преимущественно внутри движка, но доступен и из Lua.
 
 Методы
-Load
+
+### Load
 
 Загружает Lua-скрипт.
-
+```lua
 success = script:Load(path, owningEntity)
-
+```
 
 Параметры:
 
@@ -166,73 +161,30 @@ owningEntity — Entity
 
 success — boolean
 
-IsLoaded
-
-Проверяет, загружен ли скрипт.
-
-loaded = script:IsLoaded()
-
-
-Возвращает:
-
-loaded — boolean
-
-GetScriptPath
+G### etScriptPath
 
 Возвращает путь к скрипту.
-
+```lua
 path = script:GetScriptPath()
-
+```
 
 Возвращает:
 
 path — string
 
-GetId
+### GetId
 
 Возвращает уникальный идентификатор скрипта.
 
-id = script:GetId()
-
+```lua
+local id = script:GetId()
+```
 
 Возвращает:
 
 id — string (UUID)
 
-HasFunction
-
-Проверяет наличие функции в скрипте.
-
-exists = script:HasFunction(functionName)
-
-
-Параметры:
-
-functionName — string
-
-Возвращает:
-
-exists — boolean
-
-OnStartCall
-
-Вызывает функцию OnStart, если она существует.
-
-script:OnStartCall()
-
-OnUpdateCall
-
-Вызывает функцию OnUpdate, если она существует.
-
-script:OnUpdateCall()
-
-OnDestroyCall
-
-Вызывает функцию OnDestroy, если она существует.
-
-script:OnDestroyCall()
-
-Жизненный цикл Lua-скрипта
+## Структура Lua-скрипта
 
 Типичный Lua-скрипт может определять следующие функции:
 
@@ -245,6 +197,11 @@ end
 function OnDestroy()
 end
 
+function OnCollisionStarted(event)
+end
+
+function OnCollisionEnded(event)
+end
 
 OnStart — вызывается при загрузке скрипта (если callOnStart = true)
 
@@ -252,11 +209,11 @@ OnUpdate — вызывается каждый кадр
 
 OnDestroy — вызывается при выгрузке скрипта или удалении сущности
 
+OnCollisionStarted и OnCollisionEnded — вызываются при получении ивентов столкновений
+
 Примечания по безопасности и времени жизни
 
 Все значения, полученные через GetValueFromScript, живут пока существует Lua-окружение скрипта.
-
-Нельзя кэшировать table или function между перезагрузками скрипта.
 
 Каждый скрипт изолирован собственным environment.
 
