@@ -32,13 +32,10 @@ end
 function OnCollisionEnded(event)
 end
 ```
-OnStart — вызывается при загрузке скрипта (если callOnStart = true)
-
-OnUpdate — вызывается каждый кадр
-
-OnDestroy — вызывается при выгрузке скрипта или удалении сущности
-
-OnCollisionStarted и OnCollisionEnded — вызываются при получении ивентов столкновений
+* OnStart — вызывается при загрузке скрипта (если callOnStart = true)
+* OnUpdate — вызывается каждый кадр
+* OnDestroy — вызывается при выгрузке скрипта или удалении сущности
+* OnCollisionStarted и OnCollisionEnded — вызываются при получении ивентов столкновений
 
 Примечания по безопасности и времени жизни
 
