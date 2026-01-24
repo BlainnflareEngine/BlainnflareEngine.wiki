@@ -9,7 +9,9 @@
 Используется для логической маркировки Entity (игрок, враг, триггер и т.д.). По умолчанию создается при создании Entity.
 
 Добавление
+```lua
 entity:AddTagComponent("PlayerEntity")
+```
 
 Методы
 * GetTagComponent()
@@ -35,12 +37,18 @@ end
 Основные методы TransformComponent
 * GetTranslation()
 * SetTranslation(vec3)
-* GetRotationEuler()
+* GetRotationEuler() -> Vec3
 * SetRotationEuler(vec3)
+* GetRotation() -> Quat
+* SetRotation(Quat)
 * GetScale()
 * SetScale(vec3)
-* GetTransform()
+* GetTransform() -> Mat4
 * SetTransform(matrix)
+* Rotate(Vec3 YawPitchRoll)
+* GetForwardVector()
+* GetUpVector()
+* GetRightVector()
 
 ## MeshComponent
 Отвечает за визуальное представление Entity.
@@ -57,18 +65,10 @@ end
 ## ScriptingComponent
 Хранит Lua-скрипты, прикреплённые к Entity.
 
-Методы
-* AddScriptingComponent()
-* HasScriptingComponent()
-* GetScriptingComponent()
+Создание описано в Scripting System
 
 ## PhysicsComponent 
-Получение
-```lua
-pc = entity:GetPhysicsComponent()
-```
-
-## AIControllerComponent - TODO
+Компонент физики
 
 ⚠️ Добавление PhysicsComponent напрямую через Entity не поддерживается.
 
@@ -76,3 +76,12 @@ pc = entity:GetPhysicsComponent()
 ```lua
 Physics.CreateAttachPhysicsComponent(entity, ComponentShapeType.Box)
 ```
+Получение
+```lua
+pc = entity:GetPhysicsComponent()
+```
+
+## AIControllerComponent - TODO
+## CameraComponent - TODO
+## еще там есть разные всякие
+
