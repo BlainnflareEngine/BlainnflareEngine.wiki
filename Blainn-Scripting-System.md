@@ -3,6 +3,9 @@
 В каждом скрипте определена переменная OwningEntity, которая является строкой uuid entity, на которой висит этот скрипт. С помощью него можно получить сам entity через active scene движка (см. Scene)
 
 ## Обмен данных между скриптами
+
+Пример
+
 ```lua
 function OnUpdate(deltaTime)
     savedDeltaTime = deltaTime
